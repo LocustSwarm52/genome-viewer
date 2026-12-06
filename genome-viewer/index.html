@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Genome Viewer</title>
+  <meta name="description" content="View the entire human genome as one continuous string, with bookmarks for the start and end of every chromosome. Runs fully in your browser.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧬%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="welcome">
+    <div class="card">
+      <h1>🧬 Genome Viewer</h1>
+      <p>See the entire human genome as one continuous string. It runs entirely in your browser: nothing is uploaded, and the file is read in small slices, so the whole genome is never loaded into memory.</p>
+      <p><button id="demo" class="primary">Try the demo</button><br><span class="hint">A small synthetic genome, just to explore the controls.</span></p>
+      <hr>
+      <p><b>To view the real human genome:</b></p>
+      <p>1. Download <code>https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.2bit</code> (about 800 MB).</p>
+      <p>2. Choose or drop that file here:</p>
+      <p><input id="file" type="file" accept=".2bit"></p>
+      <p id="message" class="hint" role="status"></p>
+    </div>
+  </div>
+
+  <div id="app" hidden>
+    <aside>
+      <h2>Chromosome bookmarks</h2>
+      <div class="legend"><span class="start">Blue bar</span> = first base, <span class="end">pink bar</span> = last base</div>
+      <div id="bookmarks"></div>
+    </aside>
+    <main>
+      <div id="bar">
+        <input id="goto" placeholder="Go to: chr7:55,000,000 or 1234567" aria-label="Go to position">
+        <button id="go">Go</button>
+        <span class="hint">Wheel, PgUp/PgDn or arrows scroll (Shift = 1000× faster). Click or drag the strip to jump. <b id="source"></b></span>
+      </div>
+      <div id="findbar">
+        <input id="find" placeholder="Find a sequence (Ctrl+F), e.g. GATTACA" aria-label="Find nucleotide sequence" spellcheck="false" autocomplete="off">
+        <button id="findPrev" title="Previous match (Shift+Enter)" aria-label="Previous match">◀</button>
+        <button id="findNext" title="Next match (Enter)" aria-label="Next match">▶</button>
+        <label class="hint"><input type="checkbox" id="both" checked> both strands</label>
+        <button id="findStop" hidden>Stop</button>
+        <progress id="findProgress" max="1" value="0" hidden></progress>
+        <span id="findStatus" class="hint" role="status"></span>
+      </div>
+      <canvas id="overview" aria-label="Whole-genome overview"></canvas>
+      <canvas id="view" aria-label="Genome sequence"></canvas>
+      <div id="status" role="status"></div>
+    </main>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
