@@ -2,7 +2,7 @@
 
 View the **entire human genome as one continuous string**, with bookmarks that jump to the **start and end of every chromosome**. It runs completely in your browser: there is nothing to install, nothing is uploaded, and the genome file is read in small slices, so the full ~3.1-billion-base genome never has to fit in memory.
 
-**Live demo:** https://locustswarm52.github.io/genome-viewer/ *(after you enable GitHub Pages; see "Deploying" below)*
+**Live demo:** https://locustswarm52.github.io/genome-viewer/ 
 
 ![Screenshot of the viewer on the synthetic demo genome](docs/screenshot.png)
 
